@@ -1,20 +1,72 @@
-<!---
+# 8-bit UART Transmitter
 
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
+## Project Overview
 
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
+This project implements an 8-bit UART (Universal Asynchronous Receiver Transmitter) transmitter using Verilog HDL.
 
-## How it works
+The design converts 8-bit parallel input data into serial data and transmits it using the UART communication protocol.
 
-Explain how your project works
+The transmitter follows the UART 8N1 format:
+- 1 Start bit
+- 8 Data bits
+- 1 Stop bit
 
-## How to test
+The design uses a Finite State Machine (FSM) to control the transmission process.
 
-Explain how to use your project
+## Features
 
-## External hardware
+- 8-bit parallel data input
+- Serial UART transmission
+- LSB-first data transmission
+- Configurable clock-cycle baud timing
+- Busy status indication
+- Transmission completion indication
+- Synchronous active-low reset
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+## Architecture
+
+The UART transmitter consists of:
+
+1. Baud Rate Counter
+2. Shift Register
+3. Finite State Machine
+4. Serial TX Output
+5. Busy and Done Status Signals
+
+## UART Transmission Format
+
+| Field | Description |
+|---|---|
+| Start Bit | Logic 0 |
+| Data Bits | 8 bits |
+| Data Order | LSB first |
+| Stop Bit | Logic 1 |
+| Baud Rate Target | 115200 |
+| Clock Frequency | 10 MHz |
+
+## Pinout
+
+| Pin | Signal | Description |
+|---|---|---|
+| ui[7:0] | DATA | 8-bit parallel input |
+| uio[0] | TX_START | Starts transmission |
+| uo[0] | UART_TX | Serial output |
+| uo[1] | BUSY | Transmission status |
+| uo[2] | DONE | Transmission completion |
+
+## Tools Used
+
+- Verilog HDL
+- Cocotb
+- Python
+- GitHub
+- Tiny Tapeout
+- SKY130 ASIC Flow
+
+## Applications
+
+- Serial communication systems
+- Embedded systems
+- Microcontroller interfaces
+- Digital communication systems
+- VLSI communication blocks
