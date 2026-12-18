@@ -40,9 +40,12 @@ async def uart_transmitter_test(dut):
     await Timer(1, unit="ns")
 
     # Debug information
+    dut._log.info(f"Reset (rst_n): {dut.rst_n.value}")
+    dut._log.info(f"Enable (ena): {dut.ena.value}")
     dut._log.info(f"Start request: {dut.uio_in.value}")
+    dut._log.info(f"Data input: {dut.ui_in.value}")
     dut._log.info(f"UART output: {dut.uo_out.value}")
-
+    dut._log.info(f"Busy bit: {(int(dut.uo_out.value) >> 1) & 1}")
     # Check start bit
     assert (int(dut.uo_out.value) & 1) == 0, \
         "Start bit failed"
