@@ -20,32 +20,29 @@ async def uart_transmitter_test(dut):
     for _ in range(5):
         await RisingEdge(dut.clk)
 
-    # Release reset away from rising edge
+    # Release reset
     await FallingEdge(dut.clk)
     dut.rst_n.value = 1
 
-    # Wait for reset release
     for _ in range(2):
         await RisingEdge(dut.clk)
 
-    # Transmit ASCII 'A' = 0x41
+    # Transmit ASCII 'A'
     data = 0x41
 
     await FallingEdge(dut.clk)
     dut.ui_in.value = data
     dut.uio_in.value = 1
 
-    # DUT accepts start request
+    # Accept start request
     await RisingEdge(dut.clk)
-    await Timer(1, unit="ns")
+    await Timer(5, unit="ns")
 
-    # Debug information
-    dut._log.info(f"Reset (rst_n): {dut.rst_n.value}")
-    dut._log.info(f"Enable (ena): {dut.ena.value}")
-    dut._log.info(f"Start request: {dut.uio_in.value}")
-    dut._log.info(f"Data input: {dut.ui_in.value}")
+    dut._log.info(f"Reset: {dut.rst_n.value}")
+    dut._log.info(f"Enable: {dut.ena.value}")
+    dut._log.info(f"Start: {dut.uio_in.value}")
     dut._log.info(f"UART output: {dut.uo_out.value}")
-    dut._log.info(f"Busy bit: {(int(dut.uo_out.value) >> 1) & 1}")
+
     # Check start bit
     assert (int(dut.uo_out.value) & 1) == 0, \
         "Start bit failed"
@@ -63,7 +60,7 @@ async def uart_transmitter_test(dut):
         for _ in range(87):
             await RisingEdge(dut.clk)
 
-        await Timer(1, unit="ns")
+        await Timer(5, unit="ns")
 
         tx_bit = int(dut.uo_out.value) & 1
         expected = (data >> i) & 1
@@ -75,9 +72,9 @@ async def uart_transmitter_test(dut):
     for _ in range(87):
         await RisingEdge(dut.clk)
 
-    await Timer(1, unit="ns")
+    await Timer(5, unit="ns")
 
     assert (int(dut.uo_out.value) & 1) == 1, \
         "Stop bit failed"
 
-    dut._log.info("UART transmission test completed successfully!")
+    dut._log.info("UART transmission test PASSED!")
