@@ -108,13 +108,16 @@ Verification included:
 ## 12. GDS Layout Screenshots
 
 ### Figure 1 – Overall GDS Layout
-File: `01_Overall_GDS_Layout.png`
+
+![Overall GDS Layout](../01_Overall_GDS_Layout.png)
 
 ### Figure 2 – Standard Cell Placement and Routing
-File: `02_UART_Cell_Placement_Routing.png`
+
+![Standard Cell Placement and Routing](../02_UART_Cell_Placement_Routing.png)
 
 ### Figure 3 – Metal Routing Layers
-File: `03_UART_Metal_Routing_Layers.png`
+
+![Metal Routing Layers](../03_UART_Metal_Routing_Layers.png)
 
 ## 13. Linter Warnings
 
